@@ -23,6 +23,8 @@ public class JOptionPaneDemo extends JFrame implements ActionListener {
 	private JButton btnConfirmar;
 	private JButton btnPedirDato;
 	private JButton btnElegir;
+	private JButton btnError;
+	private JButton btnAdvertencia;
 	private JButton btnBorrar;
 	private JScrollPane scrollPane;
 	private JTextArea textArea;
@@ -77,13 +79,23 @@ public class JOptionPaneDemo extends JFrame implements ActionListener {
 		btnElegir.setBounds(10, 72, 150, 25);
 		contentPane.add(btnElegir);
 
+		btnError = new JButton("5. Error");
+		btnError.addActionListener(this);
+		btnError.setBounds(175, 72, 150, 25);
+		contentPane.add(btnError);
+
+		btnAdvertencia = new JButton("6. Advertencia");
+		btnAdvertencia.addActionListener(this);
+		btnAdvertencia.setBounds(340, 72, 150, 25);
+		contentPane.add(btnAdvertencia);
+
 		btnBorrar = new JButton("Borrar");
 		btnBorrar.addActionListener(this);
-		btnBorrar.setBounds(340, 72, 150, 25);
+		btnBorrar.setBounds(10, 104, 150, 25);
 		contentPane.add(btnBorrar);
 
 		scrollPane = new JScrollPane();
-		scrollPane.setBounds(10, 110, 480, 260);
+		scrollPane.setBounds(10, 142, 480, 230);
 		contentPane.add(scrollPane);
 
 		textArea = new JTextArea();
@@ -103,6 +115,12 @@ public class JOptionPaneDemo extends JFrame implements ActionListener {
 		}
 		if (e.getSource() == btnElegir) {
 			actionPerformedBtnElegir(e);
+		}
+		if (e.getSource() == btnError) {
+			actionPerformedBtnError(e);
+		}
+		if (e.getSource() == btnAdvertencia) {
+			actionPerformedBtnAdvertencia(e);
 		}
 		if (e.getSource() == btnBorrar) {
 			actionPerformedBtnBorrar(e);
@@ -135,6 +153,16 @@ public class JOptionPaneDemo extends JFrame implements ActionListener {
 		posicion = JOptionPane.showOptionDialog(this, "¿Cómo paga?", "Pago", JOptionPane.DEFAULT_OPTION,
 				JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
 		textArea.append("Elegir devolvió: " + posicion + "\n");
+	}
+
+	// 5. Mensaje de error: ícono rojo
+	protected void actionPerformedBtnError(ActionEvent e) {
+		JOptionPane.showMessageDialog(this, "Ingrese un importe válido", "Error", JOptionPane.ERROR_MESSAGE);
+	}
+
+	// 6. Mensaje de advertencia: ícono amarillo
+	protected void actionPerformedBtnAdvertencia(ActionEvent e) {
+		JOptionPane.showMessageDialog(this, "Quedan pocas unidades", "Advertencia", JOptionPane.WARNING_MESSAGE);
 	}
 
 	protected void actionPerformedBtnBorrar(ActionEvent e) {

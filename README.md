@@ -22,5 +22,7 @@ Muestra las 4 ventanitas de `JOptionPane` en un programa Java Swing.
 | 2. Confirmar | `showConfirmDialog` | `int`: `YES_OPTION`, `NO_OPTION` o `CLOSED_OPTION` |
 | 3. Pedir dato | `showInputDialog` | `String` (o `null` si cancela) |
 | 4. Elegir | `showOptionDialog` | posición del botón (0, 1, 2…) o `-1` |
+| 5. Error | `showMessageDialog` + `ERROR_MESSAGE` | nada (ícono rojo) |
+| 6. Advertencia | `showMessageDialog` + `WARNING_MESSAGE` | nada (ícono amarillo) |
 
 Este repositorio es **de solo lectura**: clónalo y prueba en tu PC.
